@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(n>1\\) be an odd composite integer and set \\(m=(n-1)/2\\).",
+      "id": "odd-composite-order",
+      "lean_fragment": "∀ n : ℕ, 1 < n → Odd n → ¬Nat.Prime n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "t_n=\\frac{1}{\\sqrt n}\\operatorname{per}\\!\\left[\\tan\\!\\left(\\frac{\\pi jk}{n}\\right)\\right]_{1\\le j,k\\le m},",
+      "id": "normalized-tangent-permanent",
+      "lean_fragment": "noncomputable def sunTangentPermanent (n : ℕ) : ℝ :=\n  1 / Real.sqrt n *\n    (Matrix.of fun j k : Fin ((n - 1) / 2) =>\n      Real.tan (Real.pi * (j.val + 1 : ℝ) * (k.val + 1 : ℝ) / n)).permanent",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Sun conjectures that \\(t_n\\equiv 0\\pmod n\\) for every such \\(n\\). Equivalently, there exists \\(T\\in\\mathbb Z\\) whose image in \\(\\mathbb R\\) equals \\(t_n\\) and for which \\(n\\mid T\\).",
+      "id": "integer-witness-and-divisibility",
+      "lean_fragment": "∃ T : ℤ, sunTangentPermanent n = (T : ℝ) ∧ (n : ℤ) ∣ T",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5e1bfe4e973ba8fd9b42d6ba2b5a6c4f9f47f46c",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition states the full tangent divisibility clause as a single integer witness for the real value and the divisibility. The second conjunct of the fixed TrureTuring theorem SunTrigonometricPermanents.result proves this proposition for every order in the source domain.",
+      "credit": "Zhi-Wei Sun posed this conjecture and proved the underlying integrality in Arithmetic properties of some permanents. The first arXiv posting (2108.07723v1, 17 August 2021, p. 18) numbers it 4.5(i) and dates it 18 January 2019. The cited version (v7, 6 June 2022) numbers it 4.7(i). The full divisibility proof is due to the TrureTuring contributors at commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "motivation": "Sun's Theorem 1.7(i) provides the integrality that makes the congruence meaningful. Conjecture 4.7(i) asks for divisibility by the order at every odd composite n, including orders with nonunit matrix indices.",
+      "statement": "Let \\(n>1\\) be an odd composite integer and set \\(m=(n-1)/2\\). Define the normalized tangent permanent\n\\[\nt_n=\\frac{1}{\\sqrt n}\\operatorname{per}\\!\\left[\\tan\\!\\left(\\frac{\\pi jk}{n}\\right)\\right]_{1\\le j,k\\le m},\n\\]\nwhere \\(\\sqrt n\\) is the positive square root and \\(\\operatorname{per}\\) denotes the matrix permanent. Sun conjectures that \\(t_n\\equiv 0\\pmod n\\) for every such \\(n\\). Equivalently, there exists \\(T\\in\\mathbb Z\\) whose image in \\(\\mathbb R\\) equals \\(t_n\\) and for which \\(n\\mid T\\).",
+      "title": "Sun’s Conjecture 4.7(i) on tangent permanents at odd composite orders"
+    },
+    "zh": {
+      "contribution": "登记命题用同一个整数见证表达归一化实数值与整除，覆盖正切猜想的全部范围。固定提交中 SunTrigonometricPermanents.result 的第二个分量给出该命题的全称证明。",
+      "credit": "孙智伟在《Arithmetic properties of some permanents》中提出猜想并证明相应整值性。2021 年 8 月 17 日公开的 arXiv v1 第 18 页将该题编号为 4.5(i)，并注明 2019 年 1 月 18 日。引用的 2022 年 6 月 6 日 v7 编号为 4.7(i)。完整整除证明归功于固定提交 319003fd4fb142c40fd66dcc33ac1295944461b1 的 TrureTuring 贡献者。",
+      "motivation": "定理 1.7(i) 证明了归一化正切积和式的整值性，使模 n 的同余有定义。猜想 4.7(i) 要求每个奇合数阶都满足整除，也涵盖行列指标与 n 有公因子的情形。",
+      "statement": "设 \\(n>1\\) 为奇合数，令 \\(m=(n-1)/2\\)。定义归一化正切积和式\n\\[\nt_n=\\frac{1}{\\sqrt n}\\operatorname{per}\\!\\left[\\tan\\!\\left(\\frac{\\pi jk}{n}\\right)\\right]_{1\\le j,k\\le m},\n\\]\n其中 \\(\\sqrt n\\) 为正平方根，\\(\\operatorname{per}\\) 表示矩阵的积和式。孙智伟猜想对每个这样的 \\(n\\)，均有 \\(t_n\\equiv 0\\pmod n\\)。等价地，存在整数 \\(T\\in\\mathbb Z\\)，使得其在 \\(\\mathbb R\\) 中的像等于 \\(t_n\\)，且 \\(n\\mid T\\)。",
+      "title": "孙智伟猜想 4.7(i) 的奇合数阶正切积和式"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-102136-2493-SunConjecture47iTangentPermanents",
+  "review_scope": {
+    "boundary_cases": "The first order is n = 9 and all later odd composite orders are included. The lower bound and compositeness exclude 1 and the odd primes. If a tangent entry had a pole, then 2jk would be an odd multiple of n, which is impossible by parity.",
+    "correspondence": {
+      "conclusion": "For each such n a single T in ℤ has real cast t_n and satisfies (n : ℤ) ∣ T. This is equivalent to Sun's integer congruence.",
+      "correspondence": "The frozen manuscript, publication worksheet, both publication translations and registered Lean file agree on the domain, entries, normalization, index ranges and the zero residue.",
+      "definitions": "For m = (n - 1)/2, the Lean row and column indices in Fin m map by val + 1 to 1 through m. The entries equal tan(πjk/n) and the permanent is multiplied by 1/√n. Mathlib sums a column-indexed permutation product. Inverting the permutation and reindexing the product gives the row-indexed permanent defined on p. 1 of the paper.",
+      "hypotheses": "The positive integer order is represented in ℕ. Under 1 < n, Odd n and ¬ Nat.Prime n express exactly that n is odd and composite. All indices in the indicated range are present.",
+      "reviewer": "site-review-1RH8w9QlzExuLJukg8JcaovoPt5PKZ4u54ffLWXMzRE",
+      "scope": "This target is clause 4.7(i). Clause 4.7(ii) concerns signs at primes and uses tangent and cotangent permanents. Clause 4.6(i) concerns a sine permanent at odd composite orders. The paper proves integrality in Theorem 1.7(i) and presents the divisibility as a conjecture.",
+      "source_statement": "Conjecture 4.7(i) on p. 27 of Zhi-Wei Sun's arXiv:2108.07723v7 asserts t_n ≡ 0 modulo n for every odd composite n > 1. Equation (1.22) on p. 5 gives the normalized real tangent permanent and its integrality."
+    },
+    "dependencies": "The statement uses the Mathlib permanent, natural primality, real tangent and square root. Theorem 1.7(i) supplies paper-side integrality. The complete Lean witness comes from SunTrigonometricPermanents.result at 319003fd4fb142c40fd66dcc33ac1295944461b1, using the second conjunct and definitional equality of the two tangent permanents.",
+    "domains": "All odd composite natural numbers greater than 1, with matrices over ℝ and divisibility in ℤ.",
+    "nonvacuity": "The order n = 9 meets all three hypotheses, and its Fin 4 row and column ranges include the nonunit index 3. The proposition quantifies over every odd composite order and requires the integral value and the zero congruence at each one.",
+    "preparer": "site-publication-5e1bfe4e973ba8fd9b42d6ba2b5a6c4f9f47f46c",
+    "reviewer": "site-review-1RH8w9QlzExuLJukg8JcaovoPt5PKZ4u54ffLWXMzRE",
+    "source_sha256": "530c92bc05a8b87f4b1bb803f75d811a5ef2bee7d2a8be8093aa711ee7bc436f",
+    "target_digest": "269be010636c6dfc3186a37078c10a2280143a95affb6e16a46118a5eeccb882"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "arXiv:2108.07723v7, §4, Conjecture 4.7(i), p. 27. Theorem 1.7(i), equation (1.22), p. 5.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun proved integrality for odd orders greater than one in Theorem 1.7(i) and conjectured divisibility for odd composite orders in Conjecture 4.7(i). The TrureTuring contributors proved the full divisibility in the second conjunct of SunTrigonometricPermanents.result at commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+    "revision": "5e1bfe4e973ba8fd9b42d6ba2b5a6c4f9f47f46c",
+    "sha256": "530c92bc05a8b87f4b1bb803f75d811a5ef2bee7d2a8be8093aa711ee7bc436f"
+  },
+  "source_digest": "530c92bc05a8b87f4b1bb803f75d811a5ef2bee7d2a8be8093aa711ee7bc436f",
+  "sources": {
+    "README.md": {
+      "sha256": "530c92bc05a8b87f4b1bb803f75d811a5ef2bee7d2a8be8093aa711ee7bc436f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic\nimport Mathlib.Data.Nat.Prime.Defs\nimport Mathlib.LinearAlgebra.Matrix.Permanent\n\n/-- The normalized tangent permanent in Sun's equation (1.22). -/\nnoncomputable def sunTangentPermanent (n : ℕ) : ℝ :=\n  1 / Real.sqrt n *\n    (Matrix.of fun j k : Fin ((n - 1) / 2) =>\n      Real.tan (Real.pi * (j.val + 1 : ℝ) * (k.val + 1 : ℝ) / n)).permanent\n\n/-- Sun's Conjecture 4.7(i) for odd composite orders. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 < n → Odd n → ¬Nat.Prime n →\n    ∃ T : ℤ, sunTangentPermanent n = (T : ℝ) ∧ (n : ℤ) ∣ T\n",
+    "state": "preparing",
+    "target_digest": "269be010636c6dfc3186a37078c10a2280143a95affb6e16a46118a5eeccb882"
+  },
+  "target_id": "proposition"
+}
