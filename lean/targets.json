@@ -24,6 +24,30 @@
           "value": "该猜想将整值性加强为对每个奇合数阶均可被参数 n 整除，其中包括部分行列指标与模数有公因子的情形。"
         }
       },
+      "review": {
+        "boundary_cases": "The first order is n = 9 and all later odd composite orders are included. The lower bound and compositeness exclude 1 and the odd primes. If a tangent entry had a pole, then 2jk would be an odd multiple of n, which is impossible by parity.",
+        "correspondence": {
+          "conclusion": "For each such n a single T in ℤ has real cast t_n and satisfies (n : ℤ) ∣ T. This is equivalent to Sun's integer congruence.",
+          "correspondence": "The frozen manuscript, publication worksheet, both publication translations and registered Lean file agree on the domain, entries, normalization, index ranges and the zero residue.",
+          "definitions": "For m = (n - 1)/2, the Lean row and column indices in Fin m map by val + 1 to 1 through m. The entries equal tan(πjk/n) and the permanent is multiplied by 1/√n. Mathlib sums a column-indexed permutation product. Inverting the permutation and reindexing the product gives the row-indexed permanent defined on p. 1 of the paper.",
+          "hypotheses": "The positive integer order is represented in ℕ. Under 1 < n, Odd n and ¬ Nat.Prime n express exactly that n is odd and composite. All indices in the indicated range are present.",
+          "reviewer": "site-review-1RH8w9QlzExuLJukg8JcaovoPt5PKZ4u54ffLWXMzRE",
+          "scope": "This target is clause 4.7(i). Clause 4.7(ii) concerns signs at primes and uses tangent and cotangent permanents. Clause 4.6(i) concerns a sine permanent at odd composite orders. The paper proves integrality in Theorem 1.7(i) and presents the divisibility as a conjecture.",
+          "source_statement": "Conjecture 4.7(i) on p. 27 of Zhi-Wei Sun's arXiv:2108.07723v7 asserts t_n ≡ 0 modulo n for every odd composite n > 1. Equation (1.22) on p. 5 gives the normalized real tangent permanent and its integrality."
+        },
+        "dependencies": "The statement uses the Mathlib permanent, natural primality, real tangent and square root. Theorem 1.7(i) supplies paper-side integrality. The complete Lean witness comes from SunTrigonometricPermanents.result at 319003fd4fb142c40fd66dcc33ac1295944461b1, using the second conjunct and definitional equality of the two tangent permanents.",
+        "domains": "All odd composite natural numbers greater than 1, with matrices over ℝ and divisibility in ℤ.",
+        "evidence": {
+          "audit_sha256": "afa09f773f3af38553e1e91436b17785be09567dbad8e19666d8cddecc15cfc5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "52151643860743cdc37a7226adf29ce83ac81d81b840fb6ad198635426bfaacc"
+        },
+        "nonvacuity": "The order n = 9 meets all three hypotheses, and its Fin 4 row and column ranges include the nonunit index 3. The proposition quantifies over every odd composite order and requires the integral value and the zero congruence at each one.",
+        "preparer": "site-publication-5e1bfe4e973ba8fd9b42d6ba2b5a6c4f9f47f46c",
+        "reviewer": "site-review-1RH8w9QlzExuLJukg8JcaovoPt5PKZ4u54ffLWXMzRE",
+        "source_sha256": "530c92bc05a8b87f4b1bb803f75d811a5ef2bee7d2a8be8093aa711ee7bc436f",
+        "target_digest": "269be010636c6dfc3186a37078c10a2280143a95affb6e16a46118a5eeccb882"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "5e1bfe4e973ba8fd9b42d6ba2b5a6c4f9f47f46c",
         "sha256": "530c92bc05a8b87f4b1bb803f75d811a5ef2bee7d2a8be8093aa711ee7bc436f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "269be010636c6dfc3186a37078c10a2280143a95affb6e16a46118a5eeccb882"
     }
   }

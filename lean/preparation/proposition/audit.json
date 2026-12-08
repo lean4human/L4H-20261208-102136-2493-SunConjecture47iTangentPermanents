@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The hypotheses exclude 0, 1, all even orders and all primes. They admit 9 and every larger odd composite order.",
+      "clause": "odd-composite-order",
+      "conclusion": "Each admitted order must satisfy the same tangent permanent congruence.",
+      "definitions": "A natural n > 1 is composite exactly when it is not prime. Odd n carries the usual parity condition.",
+      "dependencies": "Mathlib's natural order, primality and parity encode the stated domain.",
+      "hypotheses": "The order is positive, odd and composite with explicit lower bound n > 1.",
+      "nonvacuity": "The three hypotheses hold at n = 9.",
+      "quantifiers": "For every order n in the stated domain, with no additional parameter.",
+      "scope_and_credit": "Zhi-Wei Sun, Conjecture 4.7(i) of arXiv:2108.07723v7, p. 27.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An integer relation 2jk = (2a + 1)n is impossible because n is odd. Indices sharing factors with n are included.",
+      "clause": "normalized-tangent-permanent",
+      "conclusion": "sunTangentPermanent n equals t_n of equation (1.22) with the specified normalization.",
+      "definitions": "The map val + 1 gives 1 through m. Real.pi and Real.tan form the stated real entries. The factor 1 / Real.sqrt n is positive. Permutation inversion identifies the Lean sum of column-indexed products with Sun's row-indexed sum.",
+      "dependencies": "Sun's definition of the permanent and equation (1.22), together with Mathlib's real trigonometric functions and matrix permanent.",
+      "hypotheses": "Odd n > 1 makes the square root nonzero and assures every tangent is at a regular point. Natural division by two is exact after subtracting one.",
+      "nonvacuity": "At n = 9 the matrix has four rows and four columns, including the index 3.",
+      "quantifiers": "At each order n, both indices run independently over Fin ((n - 1) / 2), with no coprimality restriction.",
+      "scope_and_credit": "Zhi-Wei Sun defined and proved integrality of t_n in Theorem 1.7(i), arXiv:2108.07723v7, p. 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness may be positive, negative or zero. For n = 9 the required divisibility is by 9.",
+      "clause": "integer-witness-and-divisibility",
+      "conclusion": "The same exact integer value of t_n is a multiple of n.",
+      "definitions": "The cast ℤ → ℝ identifies T with the real normalized permanent. Integer divisibility by the cast of n expresses zero residue modulo n.",
+      "dependencies": "Sun proves the underlying integrality. The fixed upstream theorem result uses the factorial-square congruence and n ∣ (m!)², giving the complete witness and divisibility in its second conjunct.",
+      "hypotheses": "Both assertions use the same n and retain every odd composite order in the source.",
+      "nonvacuity": "The witness is fixed by the real equality since the integer cast is injective. Integrality alone does not impose the requested zero residue.",
+      "quantifiers": "For every admitted n there is one integer T used for both assertions in the conjunction.",
+      "scope_and_credit": "Sun posed the congruence. The TrureTuring contributors supplied its verified proof at commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "52151643860743cdc37a7226adf29ce83ac81d81b840fb6ad198635426bfaacc",
+  "repository": "lean4human/L4H-20261208-102136-2493-SunConjecture47iTangentPermanents",
+  "reviewer_operation": "site-review-1RH8w9QlzExuLJukg8JcaovoPt5PKZ4u54ffLWXMzRE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I read the definition of the permanent on p. 1, the definition and integrality in Theorem 1.7(i), equation (1.22), on p. 5, and Conjectures 4.6 and 4.7 on p. 27 of arXiv:2108.07723v7. The target includes every quantifier and condition of 4.7(i), including order, parity, compositeness, the one-based tangent matrix and positive normalization, and the exact congruence. Clause 4.7(ii) is a separate assertion about prime-order signs, and the adjacent 4.6(i) uses a different matrix and normalization. I checked the author's date in arXiv v1, the fixed source commit and both copies of the Lean input. The proof compiles against the registered Target.lean.",
+  "source_digest": "530c92bc05a8b87f4b1bb803f75d811a5ef2bee7d2a8be8093aa711ee7bc436f",
+  "target_id": "proposition"
+}
