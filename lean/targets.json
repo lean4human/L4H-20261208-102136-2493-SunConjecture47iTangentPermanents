@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-102136-2493-SunConjecture47iTangentPermanents",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(n>1\\) be an odd composite integer and set \\(m=(n-1)/2\\). Define the normalized tangent permanent\n\\[\nt_n=\\frac{1}{\\sqrt n}\\operatorname{per}\\!\\left[\\tan\\!\\left(\\frac{\\pi jk}{n}\\right)\\right]_{1\\le j,k\\le m},\n\\]\nwhere \\(\\sqrt n\\) is the positive square root and \\(\\operatorname{per}\\) denotes the matrix permanent. Sun conjectures that \\(t_n\\equiv 0\\pmod n\\) for every such \\(n\\). Equivalently, there exists \\(T\\in\\mathbb Z\\) whose image in \\(\\mathbb R\\) equals \\(t_n\\) and for which \\(n\\mid T\\).",
+          "title": "Sun’s Conjecture 4.7(i) on tangent permanents at odd composite orders",
+          "value": "The conjecture strengthens integrality to divisibility by n at every odd composite order, including orders where some row and column indices share a factor with n."
+        },
+        "zh": {
+          "statement": "设 \\(n>1\\) 为奇合数，令 \\(m=(n-1)/2\\)。定义归一化正切积和式\n\\[\nt_n=\\frac{1}{\\sqrt n}\\operatorname{per}\\!\\left[\\tan\\!\\left(\\frac{\\pi jk}{n}\\right)\\right]_{1\\le j,k\\le m},\n\\]\n其中 \\(\\sqrt n\\) 为正平方根，\\(\\operatorname{per}\\) 表示矩阵的积和式。孙智伟猜想对每个这样的 \\(n\\)，均有 \\(t_n\\equiv 0\\pmod n\\)。等价地，存在整数 \\(T\\in\\mathbb Z\\)，使得其在 \\(\\mathbb R\\) 中的像等于 \\(t_n\\)，且 \\(n\\mid T\\)。",
+          "title": "孙智伟猜想 4.7(i) 的奇合数阶正切积和式",
+          "value": "该猜想将整值性加强为对每个奇合数阶均可被参数 n 整除，其中包括部分行列指标与模数有公因子的情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "arXiv:2108.07723v7, §4, Conjecture 4.7(i), p. 27. Theorem 1.7(i), equation (1.22), p. 5.",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun proved integrality for odd orders greater than one in Theorem 1.7(i) and conjectured divisibility for odd composite orders in Conjecture 4.7(i). The TrureTuring contributors proved the full divisibility in the second conjunct of SunTrigonometricPermanents.result at commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+        "revision": "5e1bfe4e973ba8fd9b42d6ba2b5a6c4f9f47f46c",
+        "sha256": "530c92bc05a8b87f4b1bb803f75d811a5ef2bee7d2a8be8093aa711ee7bc436f"
+      },
+      "state": "preparing",
+      "target_digest": "269be010636c6dfc3186a37078c10a2280143a95affb6e16a46118a5eeccb882"
+    }
+  }
 }
